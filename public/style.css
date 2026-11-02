@@ -2,3 +2,6 @@
 .product-image{display:flex;align-items:center;justify-content:center;flex-direction:column;width:100%;height:112px;background:#eef4eb;border-radius:12px;color:#668b6e;font-size:35px;margin-bottom:12px}.product-image small{font-size:10px;color:#82958a}.price-note{color:#869489;font-size:11px}.product strong{color:#315c48}
 
 .product-image img{max-width:100%;max-height:90px;object-fit:contain}.product-image small{font-size:10px}
+
+/* 保持推荐列表独立滚动，键盘和触屏也可操作。 */
+#products{max-height:600px;overflow-y:auto;overscroll-behavior:contain;padding-right:8px;scrollbar-width:thin;scrollbar-color:#a7bba9 transparent}.product-features{color:#405b4a}.product-image{font-size:16px}@media(max-width:800px){#products{max-height:520px}}
