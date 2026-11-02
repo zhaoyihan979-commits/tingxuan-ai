@@ -1,64 +1,41 @@
-const catalog = [
-  {id:'sony-ch720',name:'Sony WH-CH720N',fit:'头戴式',anc:true,price:null,details:'头戴式无线降噪耳机；价格及库存待确认。',url:'https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch720n/specifications'},
-  {id:'sony-c700',name:'Sony WF-C700N',fit:'入耳式',anc:true,price:null,details:'入耳式无线降噪耳机；价格及库存待确认。',url:'https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wf-c700n/specifications'},
-  {id:'sony-c710',name:'Sony WF-C710N',fit:'入耳式',anc:true,price:null,details:'入耳式无线降噪耳机；价格及库存待确认。',url:'https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wf-c710n/specifications'}
+const CATALOG = [
+  {id:'redmi-buds-8',name:'REDMI Buds 8',fit:'入耳式',anc:true,price:229,detail:'入耳式，支持主动降噪。',url:'https://www.mi.com/global/support/faq/details/KA-705042/',priceUrl:'https://www.mi.com/shop'},
+  {id:'redmi-6s',name:'REDMI Buds 6S',fit:'半入耳式',anc:true,price:199,detail:'半入耳式，支持主动降噪。',url:'https://m.mi.com/mfbs/dghd/m_universal?_rt=rn&pageid=14282',priceUrl:'https://m.mi.com/mfbs/dghd/m_universal?_rt=rn&pageid=14282'},
+  {id:'redmi-headphones',name:'REDMI 头戴降噪耳机',fit:'头戴式',anc:true,price:279,detail:'头戴式，支持主动降噪。',url:'https://www.mi.com/prod/redmi-headphones-neo',priceUrl:'https://www.mi.com/shop'},
+  {id:'huawei-freebuds-7',name:'HUAWEI FreeBuds 7',fit:'半入耳式',anc:true,price:999,detail:'半入耳式，支持主动降噪。',url:'https://consumer.huawei.com/cn/headphones/freebuds7/',priceUrl:'https://consumer.huawei.com/cn/headphones/freebuds7/'}
 ];
-
-// Only the final content is processed: provider reasoning_content is never sent to the browser.
-function cleanText(value) {
-  if (typeof value !== 'string') return '';
-  return value.replace(/<(think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
-    .replace(/<(think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*$/gi, '').trim();
+const FITS=['入耳式','半入耳式','头戴式','开放式'];
+const clean=s=>typeof s==='string'?s.replace(/<(think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'').replace(/<(think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*$/gi,'').trim().slice(0,100):'';
+function normalize(v){
+ if(!v||typeof v!=='object'||Array.isArray(v))return null;
+ const budget=typeof v.budget_max==='number' && Number.isFinite(v.budget_max)&&v.budget_max>0&&v.budget_max<=100000?v.budget_max:null;
+ return {budget_max:budget,fit:FITS.includes(v.fit)?v.fit:null,anc_required:typeof v.anc_required==='boolean'?v.anc_required:null,scenario:clean(v.scenario),priorities:clean(v.priorities)};
 }
-
-function parseResult(content) {
-  const text = cleanText(content).replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/, '').trim();
-  try { return JSON.parse(text); } catch { return null; }
+function select(n){return CATALOG.filter(p=>(n.budget_max===null||p.price<=n.budget_max)&&(!n.fit||p.fit===n.fit)&&(n.anc_required!==true||p.anc)).slice(0,3)}
+function respond(n,products){
+ if(!n.budget_max) return '你心里的预算上限大概是多少？';
+ if(!n.fit) return '了解了。你更喜欢入耳式、半入耳式，还是头戴式？';
+ if(!products.length)return '按目前已收录的商品和参考价格，暂时没有可确认匹配的耳机。你愿意调整预算或佩戴方式吗？';
+ return '根据你目前确认的条件，我找到了以下可参考的耳机。价格来自公开页面的历史展示，可能变动，请在购买前核对。';
 }
-
-function normalize(result) {
-  if (!result || typeof result !== 'object' || Array.isArray(result)) return null;
-  const reply = cleanText(result.reply);
-  if (!reply || reply.length > 1500 || /<(?:think|thinking|analysis|reasoning)\b/i.test(reply)) return null;
-  const needs = {};
-  const source = result.needs && typeof result.needs === 'object' && !Array.isArray(result.needs) ? result.needs : {};
-  for (const key of ['budget','scenario','fit','priorities']) {
-    const value = Array.isArray(source[key]) ? source[key].filter(x => typeof x === 'string').join('、') : source[key];
-    needs[key] = cleanText(value).slice(0, 120);
+export default async req=>{
+ const out=(v,s=200)=>new Response(JSON.stringify(v),{status:s,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
+ if(req.method!=='POST')return out({error:'仅支持 POST'},405);
+ if(!process.env.AI_API_KEY||!process.env.AI_BASE_URL||!process.env.AI_MODEL)return out({error:'AI 服务尚未配置。'},503);
+ let b;try{b=await req.json()}catch{return out({error:'输入格式不正确'},400)}
+ if(!b||!Array.isArray(b.messages)||!b.messages.length||b.messages.length>12||b.messages.some(m=>!m||!['user','assistant'].includes(m.role)||typeof m.content!=='string'||!m.content.trim()||m.content.length>2500)||b.messages.at(-1).role!=='user')return out({error:'输入格式不正确'},400);
+ const prior=normalize(b.state)||{budget_max:null,fit:null,anc_required:null,scenario:'',priorities:''};
+ const prompt=`从用户对话提取已确认的耳机需求，返回 JSON 对象。字段 budget_max 为数字人民币上限或 null，fit 只能是入耳式、半入耳式、头戴式、开放式或 null，anc_required 为布尔值或 null，scenario 和 priorities 为简短字符串。旧状态：${JSON.stringify(prior)}。依据最新用户发言更新，明确改预算时覆盖旧预算；用户未说明的保持旧状态。只在明确表达主动降噪或需要降噪时设置 anc_required=true；通勤不自动等于降噪；不推测型号或价格，不输出推理。预算不确定则 budget_max=null。必须输出 JSON。`;
+ try{
+  let n=null;
+  for(let i=0;i<2&&!n;i++){
+   const response=await fetch(process.env.AI_BASE_URL.replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+process.env.AI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model:process.env.AI_MODEL,messages:[{role:'system',content:prompt},...b.messages],response_format:{type:'json_object'},temperature:0.1}),signal:AbortSignal.timeout(20000)});
+   if(!response.ok)return out({error:'AI 服务暂不可用，请稍后重试。'},502);
+   const data=await response.json();let obj;try{obj=JSON.parse((data?.choices?.[0]?.message?.content||'').replace(/^```(?:json)?\s*|\s*```$/g,''))}catch{}n=normalize(obj);
   }
-  return {reply, needs, ids: Array.isArray(result.product_ids) ? result.product_ids.filter(x => typeof x === 'string') : []};
-}
-
-export default async (req) => {
-  const out = (value, status=200) => new Response(JSON.stringify(value), {status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
-  if (req.method !== 'POST') return out({error:'仅支持 POST'},405);
-  if (!process.env.AI_API_KEY || !process.env.AI_BASE_URL || !process.env.AI_MODEL) return out({error:'AI 服务尚未配置。'},503);
-  let body;
-  try { body = await req.json(); } catch { return out({error:'输入格式不正确'},400); }
-  if (!body || !Array.isArray(body.messages) || !body.messages.length || body.messages.length > 12 ||
-      body.messages.some(x => !x || !['user','assistant'].includes(x.role) || typeof x.content !== 'string' || !x.content.trim() || x.content.length > 2500) ||
-      body.messages.at(-1).role !== 'user') return out({error:'输入格式不正确'},400);
-  const system = `你是中文耳机导购。面向顾客只展示自然简洁的最终答复，不输出思考过程、分析、推理、草稿或 think 标签。只依据提供的商品数据回答，不编造参数、价格、体验或库存。价格未知时不能称商品符合预算。有预算但价格未知时不得推荐该商品，可说明资料不足。需求不明时追问，每次最多两问。返回 JSON 对象，字段 reply（面向顾客的最终答复）、needs（budget、scenario、fit、priorities，值为字符串，未知为空）、product_ids（商品 id 数组）。商品库：${JSON.stringify(catalog)}。有明确预算时价格未知的商品不能出现在 product_ids。不得推荐用户排斥的类型。`;
-  try {
-    let result = null;
-    for (let attempt = 0; attempt < 2 && !result; attempt++) {
-      const response = await fetch(process.env.AI_BASE_URL.replace(/\/$/,'')+'/chat/completions', {
-        method:'POST', headers:{Authorization:'Bearer '+process.env.AI_API_KEY,'Content-Type':'application/json'},
-        body:JSON.stringify({model:process.env.AI_MODEL,messages:[{role:'system',content:system},...body.messages,...(attempt ? [{role:'system',content:'请重新输出完整有效的 JSON 对象，reply 只写给顾客看的最终答复。'}] : [])],response_format:{type:'json_object'},temperature:0.2}),
-        signal:AbortSignal.timeout(25000)
-      });
-      if (!response.ok) return out({error:'AI 服务暂不可用，请检查配置或稍后重试。'},502);
-      const raw = await response.json();
-      result = normalize(parseResult(raw?.choices?.[0]?.message?.content));
-    }
-    if (!result) return out({error:'暂时无法整理回答，请重试。'},502);
-    // A detected budget excludes items whose price is unknown, even if the model returned their IDs.
-    const userText = body.messages.filter(m=>m.role==='user').map(m=>m.content).join(' ');
-    const hasBudget = Boolean(result.needs.budget) || /(?:预算|价格|价位|元|块|以内|以下|不超过)/.test(userText);
-    const products = catalog.filter(x => result.ids.includes(x.id) && (!hasBudget || x.price !== null)).slice(0,3);
-    return out({reply:result.reply,needs:result.needs,products});
-  } catch {
-    return out({error:'网络或服务异常，请稍后重试。'},502);
-  }
+  if(!n)return out({error:'暂时无法整理需求，请重试。'},502);
+  const products=n.budget_max&&n.fit?select(n):[];
+  return out({reply:respond(n,products),needs:{budget:n.budget_max?`${n.budget_max} 元以内`:'',scenario:n.scenario,fit:n.fit||'',priorities:n.priorities||(n.anc_required?'降噪':'')},state:n,products:products.map(p=>({...p,priceNote:'历史页面参考价，实际价格请核对',reason:[n.fit===p.fit?`符合${p.fit}偏好`:null,n.anc_required&&p.anc?'支持主动降噪':null].filter(Boolean).join('；')}))});
+ }catch{return out({error:'网络或服务异常，请稍后重试。'},502)}
 };
 export const config={path:'/.netlify/functions/chat',rateLimit:{windowLimit:20,windowSize:60,aggregateBy:['ip']}};
