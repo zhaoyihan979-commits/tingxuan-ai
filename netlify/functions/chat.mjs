@@ -1,8 +1,136 @@
 const CATALOG = [
-  {id:'redmi-buds-8',name:'REDMI Buds 8',fit:'入耳式',anc:true,price:229,detail:'入耳式，支持主动降噪。',url:'https://www.mi.com/global/support/faq/details/KA-705042/',priceUrl:'https://www.mi.com/shop'},
-  {id:'redmi-6s',name:'REDMI Buds 6S',fit:'半入耳式',anc:true,price:199,detail:'半入耳式，支持主动降噪。',url:'https://m.mi.com/mfbs/dghd/m_universal?_rt=rn&pageid=14282',priceUrl:'https://m.mi.com/mfbs/dghd/m_universal?_rt=rn&pageid=14282'},
-  {id:'redmi-headphones',name:'REDMI 头戴降噪耳机',fit:'头戴式',anc:true,price:279,detail:'头戴式，支持主动降噪。',url:'https://www.mi.com/prod/redmi-headphones-neo',priceUrl:'https://www.mi.com/shop'},
-  {id:'huawei-freebuds-7',name:'HUAWEI FreeBuds 7',fit:'半入耳式',anc:true,price:999,detail:'半入耳式，支持主动降噪。',url:'https://consumer.huawei.com/cn/headphones/freebuds7/',priceUrl:'https://consumer.huawei.com/cn/headphones/freebuds7/'}
+  {
+    "id": "redmi-8",
+    "name": "REDMI Buds 8",
+    "fit": "入耳式",
+    "anc": true,
+    "price": 229,
+    "detail": "入耳式，支持主动降噪。",
+    "url": "https://www.mi.com/global/product/redmi-buds-8/",
+    "priceUrl": "https://www.mi.com/shop",
+    "image": "https://i02.appmifile.com/mi-com-product/fly-birds/redmi-buds-8/pc/ded0a6d48e7d7fe2002c4e55e443728e.jpg",
+    "priceKind": "参考价"
+  },
+  {
+    "id": "redmi-6",
+    "name": "REDMI Buds 6",
+    "fit": "入耳式",
+    "anc": true,
+    "price": 189,
+    "detail": "入耳式，支持主动降噪。",
+    "url": "https://www.mi.com/global/product/redmi-buds-6/",
+    "priceUrl": "https://www.mi.com/shop/buy/detail?product_id=1230802690",
+    "image": "https://i02.appmifile.com/mi-com-product/fly-birds/redmi-buds-6/PC-global/00b0c0951c4b3787592db22245e51264.jpg",
+    "priceKind": "参考价"
+  },
+  {
+    "id": "redmi-8lite",
+    "name": "REDMI Buds 8 青春版",
+    "fit": "入耳式",
+    "anc": true,
+    "price": 139,
+    "detail": "入耳式，支持主动降噪。",
+    "url": "https://www.mi.com/global/product/redmi-buds-8-lite/",
+    "priceUrl": "https://www.mi.com/shop",
+    "image": "https://i02.appmifile.com/mi-com-product/fly-birds/redmi-buds-8-lite/pc/kv.jpg",
+    "priceKind": "参考价"
+  },
+  {
+    "id": "redmi-8pro",
+    "name": "REDMI Buds 8 Pro",
+    "fit": null,
+    "anc": true,
+    "price": 369,
+    "detail": "支持主动降噪；佩戴类型请核对。",
+    "url": "https://www.mi.com/global/product/redmi-buds-8-pro/",
+    "priceUrl": "https://www.mi.com/shop",
+    "image": "https://i02.appmifile.com/mi-com-product/fly-birds/redmi-buds-8-pro/pc/fec5c6c84c6216e1f35aefe8a6055553.jpg",
+    "priceKind": "参考价"
+  },
+  {
+    "id": "huawei-6i",
+    "name": "HUAWEI FreeBuds 6i",
+    "fit": "入耳式",
+    "anc": true,
+    "price": 599,
+    "detail": "入耳式，支持主动降噪。",
+    "url": "https://consumer.huawei.com/cn/headphones/freebuds6i/",
+    "priceUrl": "https://consumer.huawei.com/cn/headphones/freebuds6i/",
+    "image": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/pdp/headphones/freebuds6i/260509/freebuds6i-id-white-2x.jpg",
+    "priceKind": "官方历史起价"
+  },
+  {
+    "id": "huawei-7",
+    "name": "HUAWEI FreeBuds 7",
+    "fit": "半入耳式",
+    "anc": true,
+    "price": 999,
+    "detail": "半入耳式，支持主动降噪。",
+    "url": "https://consumer.huawei.com/cn/headphones/freebuds7/",
+    "priceUrl": "https://consumer.huawei.com/cn/headphones/freebuds7/",
+    "image": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/pdp/headphones/freebuds7/images/hero/huawei-freebuds-7-kv.jpg",
+    "priceKind": "官方历史起价"
+  },
+  {
+    "id": "huawei-pro5",
+    "name": "HUAWEI FreeBuds Pro 5",
+    "fit": null,
+    "anc": true,
+    "price": 1499,
+    "detail": "支持主动降噪；佩戴类型请核对。",
+    "url": "https://consumer.huawei.com/cn/headphones/freebuds-pro-5/",
+    "priceUrl": "https://consumer.huawei.com/cn/headphones/freebuds-pro-5/",
+    "image": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/pdp/headphones/freebuds-pro-5/assets/pc/huawei-freebuds-pro-5-kv.jpg",
+    "priceKind": "官方历史起价"
+  },
+  {
+    "id": "huawei-se3",
+    "name": "HUAWEI FreeBuds SE 3",
+    "fit": null,
+    "anc": false,
+    "price": 199,
+    "detail": "无主动降噪和透传；支持通话降噪。",
+    "url": "https://consumer.huawei.com/cn/headphones/freebuds-se-3/",
+    "priceUrl": "https://consumer.huawei.com/cn/headphones/freebuds-se-3/",
+    "image": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/pdp/headphones/freebuds-se-3/imgs/sec-kv/huawei-freebuds-se-3-kv.jpg",
+    "priceKind": "官方历史起价"
+  },
+  {
+    "id": "xiaomi-buds6",
+    "name": "Xiaomi Buds 6",
+    "fit": "半入耳式",
+    "anc": true,
+    "price": 600,
+    "detail": "半入耳式，支持主动降噪。",
+    "url": "https://www.mi.com/global/product/xiaomi-buds-6/",
+    "priceUrl": "https://www.mi.com/shop",
+    "image": "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/screen01-kv.jpg",
+    "priceKind": "参考价"
+  },
+  {
+    "id": "redmi-6play",
+    "name": "Redmi Buds 6 Play",
+    "fit": null,
+    "anc": null,
+    "price": null,
+    "detail": "支持通话降噪；其他规格及价格请核对。",
+    "url": "https://www.mi.com/global/product/redmi-buds-6-play/",
+    "priceUrl": "https://www.mi.com/global/product/redmi-buds-6-play/",
+    "image": "https://i02.appmifile.com/mi-com-product/fly-birds/redmi-buds-6-play/pc/kv-bg.jpg",
+    "priceKind": "参考价"
+  },
+  {
+    "id": "redmi-neo",
+    "name": "REDMI Headphones Neo",
+    "fit": "头戴式",
+    "anc": true,
+    "price": null,
+    "detail": "头戴式，支持主动降噪；国内价格待核对。",
+    "url": "https://www.mi.com/global/product/redmi-headphones-neo/",
+    "priceUrl": "https://www.mi.com/global/product/redmi-headphones-neo/",
+    "image": "https://i02.appmifile.com/mi-com-product/fly-birds/redmi-headphones-neo/pc/d622f2658bcd49cca92a9d5596a38ddf_2x.png",
+    "priceKind": "参考价"
+  }
 ];
 const FITS=['入耳式','半入耳式','头戴式','开放式'];
 const clean=s=>typeof s==='string'?s.replace(/<(think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'').replace(/<(think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*$/gi,'').trim().slice(0,100):'';
@@ -11,12 +139,12 @@ function normalize(v){
  const budget=typeof v.budget_max==='number' && Number.isFinite(v.budget_max)&&v.budget_max>0&&v.budget_max<=100000?v.budget_max:null;
  return {budget_max:budget,fit:FITS.includes(v.fit)?v.fit:null,anc_required:typeof v.anc_required==='boolean'?v.anc_required:null,scenario:clean(v.scenario),priorities:clean(v.priorities)};
 }
-function select(n){return CATALOG.filter(p=>(n.budget_max===null||p.price<=n.budget_max)&&(!n.fit||p.fit===n.fit)&&(n.anc_required!==true||p.anc)).slice(0,3)}
+function select(n){return CATALOG.filter(p=>(n.budget_max===null||(typeof p.price==='number'&&p.price<=n.budget_max))&&(!n.fit||p.fit===n.fit)&&(n.anc_required!==true||p.anc)).slice(0,6)}
 function respond(n,products){
  if(!n.budget_max) return '你心里的预算上限大概是多少？';
  if(!n.fit) return '了解了。你更喜欢入耳式、半入耳式，还是头戴式？';
  if(!products.length)return '按目前已收录的商品和参考价格，暂时没有可确认匹配的耳机。你愿意调整预算或佩戴方式吗？';
- return '根据你目前确认的条件，我找到了以下可参考的耳机。价格来自公开页面的历史展示，可能变动，请在购买前核对。';
+ return '根据你目前确认的预算、佩戴方式及降噪条件，找到了以下参考商品。运动稳固性等其他偏好尚未核验，请在购买前确认适配性、价格和库存。';
 }
 export default async req=>{
  const out=(v,s=200)=>new Response(JSON.stringify(v),{status:s,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
