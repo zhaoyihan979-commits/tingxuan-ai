@@ -132,8 +132,23 @@ const CATALOG = [
     "priceKind": "参考价"
   }
 ];
+// 官方页面所列功能；实际体验和适用机型需进一步核对。
+const FACTS={
+ 'redmi-8':{highlights:['官方资料列出三麦克风通话降噪','官方标称音乐续航：单次最长 11 小时，配合充电盒最长 44 小时'],source:'https://www.mi.com/global/product/redmi-buds-8/'},
+ 'redmi-6':{highlights:['官方资料列出双麦克风通话降噪','官方标称音乐续航：单次最长 10 小时，配合充电盒最长 42 小时'],source:'https://www.mi.com/global/support/faq/details/KA-511166/'},
+ 'redmi-8lite':{highlights:['国际版官方资料列出双麦克风 AI 通话降噪；国内版本请核对'],source:'https://www.mi.com/uk/support/faq/details/KA-649332/'},
+ 'redmi-8pro':{highlights:['官方资料列出三麦克风通话降噪','官方标称音乐续航：单次最长 8 小时、配合充电盒最长 33 小时'],source:'https://www.mi.com/global/product/redmi-buds-8-pro/'},
+ 'huawei-6i':{highlights:['支持通话降噪和主动降噪','官方标称特定测试条件下充电 10 分钟可播放音乐 4 小时'],source:'https://consumer.huawei.com/cn/headphones/freebuds6i/'},
+ 'huawei-7':{highlights:['半入耳式，支持主动降噪','官方介绍三麦克风加 VPU 通话降噪，并支持智慧录音；部分功能和设备相关'],source:'https://consumer.huawei.com/cn/headphones/freebuds7/'},
+ 'huawei-pro5':{highlights:['支持双向静谧通话','官方标称关闭降噪的单次语音通话续航 5 小时'],source:'https://consumer.huawei.com/cn/headphones/freebuds-pro-5/specs/'},
+ 'huawei-se3':{highlights:['支持通话降噪；不支持主动降噪'],source:'https://consumer.huawei.com/cn/headphones/freebuds-se-3/specs/'},
+ 'xiaomi-buds6':{highlights:['官方资料列出三麦克风 AI 通话降噪','官方标称音乐续航：单次最长 6 小时，配合充电盒最长 35 小时'],source:'https://www.mi.com/global/product/xiaomi-buds-6/'},
+ 'redmi-6play':{highlights:['支持通话降噪；国内价格和其他参数待核对'],source:'https://www.mi.com/global/product/redmi-buds-6-play/'},
+ 'redmi-neo':{highlights:['头戴式、支持主动降噪；国内价格待核对'],source:'https://www.mi.com/global/product/redmi-headphones-neo/'}
+};
+for(const product of CATALOG) Object.assign(product, FACTS[product.id] || {});
 const FITS=['入耳式','半入耳式','头戴式','开放式'];
-const clean=s=>typeof s==='string'?s.replace(/<(think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'').replace(/<(think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*$/gi,'').trim().slice(0,100):'';
+const clean=(s,limit=100)=>typeof s==='string'?s.replace(/<(think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'').replace(/<(think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*$/gi,'').trim().slice(0,limit):'';
 function normalize(v){
  if(!v||typeof v!=='object'||Array.isArray(v))return null;
  const budget=typeof v.budget_max==='number' && Number.isFinite(v.budget_max)&&v.budget_max>0&&v.budget_max<=100000?v.budget_max:null;
@@ -141,11 +156,9 @@ function normalize(v){
 }
 function select(n){return CATALOG.filter(p=>(n.budget_max===null||(typeof p.price==='number'&&p.price<=n.budget_max))&&(!n.fit||p.fit===n.fit)&&(n.anc_required!==true||p.anc)).slice(0,6)}
 function respond(n, products, message, proposed, previous) {
- const question=/(有什么区别|有啥区别|区别是什么|怎么选)/.test(message);
- if(question&&!n.fit)return '入耳式通常更贴合耳道，隔音较好；半入耳式耳道压迫感可能较轻，但隔音因人而异；头戴式不放进耳道，不过会有头梁和耳罩的压力。舒适度因人而异，可以先试戴；你不确定的话，也可以先看不同类型。';
- const reply=clean(proposed);
- const safe=reply && (!previous || reply!==previous) && !/(<think|<analysis|<reasoning|思考过程|推荐以下|推荐这几款|推荐[：:]|推荐.*(?:buds|sony|华为|小米))/i.test(reply) ? reply : '';
- if(n.budget_max && products.length) return (safe || '好的，我先按目前的需求找了一些耳机供你比较。')+' 右侧是按已知条件筛选的候选，价格为历史参考价；通话表现和舒适度等资料不足之处还需核实。';
+ const reply=clean(proposed,600);
+ const safe=reply && (!previous || reply!==previous) && !/(<think|<analysis|<reasoning|思考过程)/i.test(reply) ? reply : '';
+ if(n.budget_max && products.length) return safe || '我按目前的预算和已知条件列出了右侧候选；可以告诉我你想比较哪几款。';
  if(n.budget_max) return (safe || '目前没有找到能按已知条件确认的候选。')+' 可以调整条件，或先核实商品价格与规格。';
  return safe || '可以先说说预算大概是多少；如果还没想好，也可以告诉我最在意的使用体验。';
 }
@@ -156,7 +169,7 @@ export default async req=>{
  let b;try{b=await req.json()}catch{return out({error:'输入格式不正确'},400)}
  if(!b||!Array.isArray(b.messages)||!b.messages.length||b.messages.length>12||b.messages.some(m=>!m||!['user','assistant'].includes(m.role)||typeof m.content!=='string'||!m.content.trim()||m.content.length>2500)||b.messages.at(-1).role!=='user')return out({error:'输入格式不正确'},400);
  const prior=normalize(b.state)||{budget_max:null,fit:null,anc_required:null,scenario:'',priorities:''};
- const prompt=`从用户对话提取已确认的耳机需求，返回 JSON 对象。字段 budget_max 为数字人民币上限或 null，fit 只能是入耳式、半入耳式、头戴式、开放式或 null，anc_required 为布尔值或 null，scenario 和 priorities 为简短字符串。旧状态：${JSON.stringify(prior)}。依据最新用户发言更新，明确改预算时覆盖旧预算；用户未说明的保持旧状态。只在明确表达主动降噪或需要降噪时设置 anc_required=true；通勤不自动等于降噪；不推测型号或价格，不输出推理。预算不确定则 budget_max=null。同时返回 reply 字符串，直接自然回应用户最新发言：先回答用户的问题或接住新增需求，不要重复刚问过的问题；用户不清楚佩戴类型或要求先推荐时，接受未知并继续，不要强迫选择。没有给出商品资料，因此不要编造、提及或推荐具体型号，不要声称任何商品满足通话、舒适度等尚未核实的条件。简短回答，不要输出思考过程。必须输出 JSON。`;
+ const prompt=`从用户对话提取已确认的耳机需求，返回 JSON 对象。字段 budget_max 为数字人民币上限或 null，fit 只能是入耳式、半入耳式、头戴式、开放式或 null，anc_required 为布尔值或 null，scenario 和 priorities 为简短字符串。旧状态：${JSON.stringify(prior)}。依据最新用户发言更新，明确改预算时覆盖旧预算；用户未说明的保持旧状态。只在明确表达主动降噪或需要降噪时设置 anc_required=true；通勤不自动等于降噪；不推测型号或价格，不输出推理。预算不确定则 budget_max=null。同时返回 reply 字符串，直接自然回应用户最新发言：先回答用户的问题或接住新增需求，不要重复刚问过的问题；用户不清楚佩戴类型或要求先推荐时，接受未知并继续，不要强迫选择。以下商品资料仅用于解释与比较，商品型号和属性只可使用这些资料，绝不编造。针对用户刚才的问题回答：问具体型号时介绍有依据的特点与对应的使用价值；问商品区别时比较商品，不要默认解释佩戴方式；如果问为什么贵，只能比较已知功能与历史参考价，不要声称知道定价原因；不能根据麦克风数量、宣传或价格断言通话效果、舒适度优劣。若资料不足明确说明。价格是历史参考价而非实时价，未知价格不能视为符合预算。音乐续航不是通话续航，实际表现依设备与环境不同；回答中不要泄露思考过程。商品资料：${JSON.stringify(CATALOG.map(({id,name,fit,anc,price,priceKind,highlights,source})=>({id,name,fit,anc,price,priceKind,highlights,source})))}。简短回答，必须输出 JSON。`;
  try{
   let n=null, suggestedReply='';
   for(let i=0;i<2&&!n;i++){
