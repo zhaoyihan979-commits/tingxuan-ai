@@ -1,251 +1,417 @@
 const CATALOG = [
   {
-    "id": "redmi-8",
-    "name": "REDMI Buds 8",
-    "fit": "入耳式",
-    "anc": true,
-    "price": 229,
-    "detail": "入耳式，支持主动降噪。",
-    "url": "https://www.mi.com/global/product/redmi-buds-8/",
-    "priceUrl": "https://www.mi.com/shop",
-    "image": "https://i02.appmifile.com/mi-com-product/fly-birds/redmi-buds-8/pc/ded0a6d48e7d7fe2002c4e55e443728e.jpg",
-    "priceKind": "参考价"
+    "id": "product-01",
+    "name": "轻声 Air 2",
+    "price": 219,
+    "fit": "半入耳式",
+    "anc": "轻度",
+    "call": "基础",
+    "music": "基础",
+    "sport": "一般",
+    "battery_hours": 6,
+    "case_hours": 28,
+    "weight_g": 4,
+    "waterproof": "IPX4",
+    "devices": 1,
+    "charge_minutes": 60,
+    "case_charge_minutes": 120,
+    "purpose": "日常听歌、偶尔通话",
+    "feature": "轻巧便携"
   },
   {
-    "id": "redmi-6",
-    "name": "REDMI Buds 6",
+    "id": "product-02",
+    "name": "动律 Fit 2",
+    "price": 299,
     "fit": "入耳式",
-    "anc": true,
-    "price": 189,
-    "detail": "入耳式，支持主动降噪。",
-    "url": "https://www.mi.com/global/product/redmi-buds-6/",
-    "priceUrl": "https://www.mi.com/shop/buy/detail?product_id=1230802690",
-    "image": "https://i02.appmifile.com/mi-com-product/fly-birds/redmi-buds-6/PC-global/00b0c0951c4b3787592db22245e51264.jpg",
-    "priceKind": "参考价"
+    "anc": "轻度",
+    "call": "基础",
+    "music": "较好",
+    "sport": "优秀",
+    "battery_hours": 7,
+    "case_hours": 30,
+    "weight_g": 5.2,
+    "waterproof": "IPX5",
+    "devices": 1,
+    "charge_minutes": 60,
+    "case_charge_minutes": 90,
+    "purpose": "跑步健身",
+    "feature": "配有运动耳翼"
   },
   {
-    "id": "redmi-8lite",
-    "name": "REDMI Buds 8 青春版",
-    "fit": "入耳式",
-    "anc": true,
-    "price": 139,
-    "detail": "入耳式，支持主动降噪。",
-    "url": "https://www.mi.com/global/product/redmi-buds-8-lite/",
-    "priceUrl": "https://www.mi.com/shop",
-    "image": "https://i02.appmifile.com/mi-com-product/fly-birds/redmi-buds-8-lite/pc/kv.jpg",
-    "priceKind": "参考价"
-  },
-  {
-    "id": "redmi-8pro",
-    "name": "REDMI Buds 8 Pro",
-    "fit": null,
-    "anc": true,
+    "id": "product-03",
+    "name": "静途 Mini",
     "price": 369,
-    "detail": "支持主动降噪；佩戴类型请核对。",
-    "url": "https://www.mi.com/global/product/redmi-buds-8-pro/",
-    "priceUrl": "https://www.mi.com/shop",
-    "image": "https://i02.appmifile.com/mi-com-product/fly-birds/redmi-buds-8-pro/pc/fec5c6c84c6216e1f35aefe8a6055553.jpg",
-    "priceKind": "参考价"
-  },
-  {
-    "id": "huawei-6i",
-    "name": "HUAWEI FreeBuds 6i",
     "fit": "入耳式",
-    "anc": true,
-    "price": 599,
-    "detail": "入耳式，支持主动降噪。",
-    "url": "https://consumer.huawei.com/cn/headphones/freebuds6i/",
-    "priceUrl": "https://consumer.huawei.com/cn/headphones/freebuds6i/",
-    "image": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/pdp/headphones/freebuds6i/260509/freebuds6i-id-white-2x.jpg",
-    "priceKind": "官方历史起价"
+    "anc": "中等",
+    "call": "基础",
+    "music": "较好",
+    "sport": "一般",
+    "battery_hours": 6,
+    "case_hours": 26,
+    "weight_g": 4.8,
+    "waterproof": "IPX4",
+    "devices": 1,
+    "charge_minutes": 60,
+    "case_charge_minutes": 90,
+    "purpose": "地铁公交",
+    "feature": "入门通勤降噪"
   },
   {
-    "id": "huawei-7",
-    "name": "HUAWEI FreeBuds 7",
+    "id": "product-04",
+    "name": "清语 Meet 1",
+    "price": 459,
+    "fit": "入耳式",
+    "anc": "中等",
+    "call": "较好",
+    "music": "较好",
+    "sport": "一般",
+    "battery_hours": 7,
+    "case_hours": 30,
+    "weight_g": 5,
+    "waterproof": "IPX4",
+    "devices": 2,
+    "charge_minutes": 50,
+    "case_charge_minutes": 90,
+    "purpose": "网课线上会议",
+    "feature": "侧重会议收音"
+  },
+  {
+    "id": "product-05",
+    "name": "静途 Pro",
+    "price": 559,
+    "fit": "入耳式",
+    "anc": "较强",
+    "call": "较好",
+    "music": "较好",
+    "sport": "较好",
+    "battery_hours": 7,
+    "case_hours": 32,
+    "weight_g": 5.1,
+    "waterproof": "IPX4",
+    "devices": 2,
+    "charge_minutes": 50,
+    "case_charge_minutes": 90,
+    "purpose": "通勤降噪",
+    "feature": "支持通透模式"
+  },
+  {
+    "id": "product-06",
+    "name": "动律 Open",
+    "price": 629,
+    "fit": "开放式",
+    "anc": "无",
+    "call": "较好",
+    "music": "基础",
+    "sport": "优秀",
+    "battery_hours": 8,
+    "case_hours": 32,
+    "weight_g": 8,
+    "waterproof": "IPX5",
+    "devices": 2,
+    "charge_minutes": 60,
+    "case_charge_minutes": 90,
+    "purpose": "户外运动",
+    "feature": "可留意环境声音"
+  },
+  {
+    "id": "product-07",
+    "name": "清语 Meet Pro",
+    "price": 699,
     "fit": "半入耳式",
-    "anc": true,
-    "price": 999,
-    "detail": "半入耳式，支持主动降噪。",
-    "url": "https://consumer.huawei.com/cn/headphones/freebuds7/",
-    "priceUrl": "https://consumer.huawei.com/cn/headphones/freebuds7/",
-    "image": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/pdp/headphones/freebuds7/images/hero/huawei-freebuds-7-kv.jpg",
-    "priceKind": "官方历史起价"
+    "anc": "中等",
+    "call": "优秀",
+    "music": "较好",
+    "sport": "一般",
+    "battery_hours": 7,
+    "case_hours": 30,
+    "weight_g": 4.5,
+    "waterproof": "IPX4",
+    "devices": 2,
+    "charge_minutes": 45,
+    "case_charge_minutes": 90,
+    "purpose": "长时间会议",
+    "feature": "侧重会议收音"
   },
   {
-    "id": "huawei-pro5",
-    "name": "HUAWEI FreeBuds Pro 5",
-    "fit": null,
-    "anc": true,
-    "price": 1499,
-    "detail": "支持主动降噪；佩戴类型请核对。",
-    "url": "https://consumer.huawei.com/cn/headphones/freebuds-pro-5/",
-    "priceUrl": "https://consumer.huawei.com/cn/headphones/freebuds-pro-5/",
-    "image": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/pdp/headphones/freebuds-pro-5/assets/pc/huawei-freebuds-pro-5-kv.jpg",
-    "priceKind": "官方历史起价"
-  },
-  {
-    "id": "huawei-se3",
-    "name": "HUAWEI FreeBuds SE 3",
-    "fit": null,
-    "anc": false,
-    "price": 199,
-    "detail": "无主动降噪和透传；支持通话降噪。",
-    "url": "https://consumer.huawei.com/cn/headphones/freebuds-se-3/",
-    "priceUrl": "https://consumer.huawei.com/cn/headphones/freebuds-se-3/",
-    "image": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/pdp/headphones/freebuds-se-3/imgs/sec-kv/huawei-freebuds-se-3-kv.jpg",
-    "priceKind": "官方历史起价"
-  },
-  {
-    "id": "xiaomi-buds6",
-    "name": "Xiaomi Buds 6",
-    "fit": "半入耳式",
-    "anc": true,
-    "price": 600,
-    "detail": "半入耳式，支持主动降噪。",
-    "url": "https://www.mi.com/global/product/xiaomi-buds-6/",
-    "priceUrl": "https://www.mi.com/shop",
-    "image": "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/screen01-kv.jpg",
-    "priceKind": "参考价"
-  },
-  {
-    "id": "redmi-6play",
-    "name": "Redmi Buds 6 Play",
-    "fit": null,
-    "anc": null,
-    "price": null,
-    "detail": "支持通话降噪；其他规格及价格请核对。",
-    "url": "https://www.mi.com/global/product/redmi-buds-6-play/",
-    "priceUrl": "https://www.mi.com/global/product/redmi-buds-6-play/",
-    "image": "https://i02.appmifile.com/mi-com-product/fly-birds/redmi-buds-6-play/pc/kv-bg.jpg",
-    "priceKind": "参考价"
-  },
-  {
-    "id": "redmi-neo",
-    "name": "REDMI Headphones Neo",
+    "id": "product-08",
+    "name": "静途 Max",
+    "price": 799,
     "fit": "头戴式",
-    "anc": true,
-    "price": null,
-    "detail": "头戴式，支持主动降噪；国内价格待核对。",
-    "url": "https://www.mi.com/global/product/redmi-headphones-neo/",
-    "priceUrl": "https://www.mi.com/global/product/redmi-headphones-neo/",
-    "image": "https://i02.appmifile.com/mi-com-product/fly-birds/redmi-headphones-neo/pc/d622f2658bcd49cca92a9d5596a38ddf_2x.png",
-    "priceKind": "参考价"
+    "anc": "较强",
+    "call": "较好",
+    "music": "较好",
+    "sport": "一般",
+    "battery_hours": 35,
+    "case_hours": null,
+    "weight_g": 240,
+    "waterproof": "无防水等级",
+    "devices": 2,
+    "charge_minutes": 120,
+    "case_charge_minutes": null,
+    "purpose": "办公学习",
+    "feature": "可折叠"
+  },
+  {
+    "id": "product-09",
+    "name": "悦音 Air",
+    "price": 899,
+    "fit": "入耳式",
+    "anc": "中等",
+    "call": "较好",
+    "music": "优秀",
+    "sport": "较好",
+    "battery_hours": 9,
+    "case_hours": 38,
+    "weight_g": 4.7,
+    "waterproof": "IPX4",
+    "devices": 2,
+    "charge_minutes": 45,
+    "case_charge_minutes": 90,
+    "purpose": "日常音乐",
+    "feature": "侧重音乐和续航"
+  },
+  {
+    "id": "product-10",
+    "name": "静途 Air Pro",
+    "price": 969,
+    "fit": "入耳式",
+    "anc": "强",
+    "call": "优秀",
+    "music": "较好",
+    "sport": "较好",
+    "battery_hours": 8,
+    "case_hours": 36,
+    "weight_g": 5.3,
+    "waterproof": "IPX4",
+    "devices": 2,
+    "charge_minutes": 45,
+    "case_charge_minutes": 60,
+    "purpose": "高频通勤",
+    "feature": "支持通透模式"
+  },
+  {
+    "id": "product-11",
+    "name": "悦音 Studio",
+    "price": 1099,
+    "fit": "头戴式",
+    "anc": "中等",
+    "call": "较好",
+    "music": "优秀",
+    "sport": "一般",
+    "battery_hours": 40,
+    "case_hours": null,
+    "weight_g": 250,
+    "waterproof": "无防水等级",
+    "devices": 2,
+    "charge_minutes": 120,
+    "case_charge_minutes": null,
+    "purpose": "音乐欣赏",
+    "feature": "支持音效调节"
+  },
+  {
+    "id": "product-12",
+    "name": "动律 Open Pro",
+    "price": 1199,
+    "fit": "开放式",
+    "anc": "无",
+    "call": "较好",
+    "music": "较好",
+    "sport": "优秀",
+    "battery_hours": 9,
+    "case_hours": 36,
+    "weight_g": 8.5,
+    "waterproof": "IPX5",
+    "devices": 2,
+    "charge_minutes": 45,
+    "case_charge_minutes": 90,
+    "purpose": "户外运动",
+    "feature": "模拟抗风噪通话"
+  },
+  {
+    "id": "product-13",
+    "name": "清语 Office",
+    "price": 1299,
+    "fit": "头戴式",
+    "anc": "较强",
+    "call": "优秀",
+    "music": "较好",
+    "sport": "一般",
+    "battery_hours": 36,
+    "case_hours": null,
+    "weight_g": 245,
+    "waterproof": "无防水等级",
+    "devices": 2,
+    "charge_minutes": 90,
+    "case_charge_minutes": null,
+    "purpose": "居家办公",
+    "feature": "会议静音控制"
+  },
+  {
+    "id": "product-14",
+    "name": "静途 Max Pro",
+    "price": 1399,
+    "fit": "头戴式",
+    "anc": "强",
+    "call": "较好",
+    "music": "较好",
+    "sport": "一般",
+    "battery_hours": 45,
+    "case_hours": null,
+    "weight_g": 235,
+    "waterproof": "无防水等级",
+    "devices": 2,
+    "charge_minutes": 90,
+    "case_charge_minutes": null,
+    "purpose": "高铁飞机出行",
+    "feature": "可折叠"
+  },
+  {
+    "id": "product-15",
+    "name": "悦音 Air Pro",
+    "price": 1499,
+    "fit": "入耳式",
+    "anc": "强",
+    "call": "较好",
+    "music": "优秀",
+    "sport": "较好",
+    "battery_hours": 8,
+    "case_hours": 34,
+    "weight_g": 5,
+    "waterproof": "IPX4",
+    "devices": 2,
+    "charge_minutes": 40,
+    "case_charge_minutes": 60,
+    "purpose": "音乐与通勤",
+    "feature": "支持音效调节"
+  },
+  {
+    "id": "product-16",
+    "name": "静途 Air Ultra",
+    "price": 1599,
+    "fit": "入耳式",
+    "anc": "强",
+    "call": "优秀",
+    "music": "优秀",
+    "sport": "较好",
+    "battery_hours": 9,
+    "case_hours": 40,
+    "weight_g": 5,
+    "waterproof": "IPX4",
+    "devices": 2,
+    "charge_minutes": 40,
+    "case_charge_minutes": 60,
+    "purpose": "通勤出差",
+    "feature": "兼顾降噪通话与便携"
+  },
+  {
+    "id": "product-17",
+    "name": "清语 Office Pro",
+    "price": 1699,
+    "fit": "头戴式",
+    "anc": "较强",
+    "call": "优秀",
+    "music": "较好",
+    "sport": "一般",
+    "battery_hours": 42,
+    "case_hours": null,
+    "weight_g": 230,
+    "waterproof": "无防水等级",
+    "devices": 2,
+    "charge_minutes": 90,
+    "case_charge_minutes": null,
+    "purpose": "全天会议",
+    "feature": "会议静音控制"
+  },
+  {
+    "id": "product-18",
+    "name": "悦音 Studio Pro",
+    "price": 1799,
+    "fit": "头戴式",
+    "anc": "较强",
+    "call": "较好",
+    "music": "优秀",
+    "sport": "一般",
+    "battery_hours": 50,
+    "case_hours": null,
+    "weight_g": 245,
+    "waterproof": "无防水等级",
+    "devices": 2,
+    "charge_minutes": 120,
+    "case_charge_minutes": null,
+    "purpose": "音乐欣赏",
+    "feature": "支持音效调节"
+  },
+  {
+    "id": "product-19",
+    "name": "动律 Open Ultra",
+    "price": 1899,
+    "fit": "开放式",
+    "anc": "无",
+    "call": "优秀",
+    "music": "较好",
+    "sport": "优秀",
+    "battery_hours": 10,
+    "case_hours": 42,
+    "weight_g": 8,
+    "waterproof": "IPX5",
+    "devices": 2,
+    "charge_minutes": 40,
+    "case_charge_minutes": 60,
+    "purpose": "户外运动",
+    "feature": "模拟抗风噪通话"
+  },
+  {
+    "id": "product-20",
+    "name": "静途 Max Ultra",
+    "price": 1999,
+    "fit": "头戴式",
+    "anc": "强",
+    "call": "优秀",
+    "music": "优秀",
+    "sport": "一般",
+    "battery_hours": 55,
+    "case_hours": null,
+    "weight_g": 225,
+    "waterproof": "无防水等级",
+    "devices": 2,
+    "charge_minutes": 90,
+    "case_charge_minutes": null,
+    "purpose": "长途出行",
+    "feature": "可折叠"
   }
 ];
-// 官方页面所列功能；实际体验和适用机型需进一步核对。
-const FACTS={
- 'redmi-8':{highlights:['官方资料列出三麦克风通话降噪','官方标称音乐续航：单次最长 11 小时，配合充电盒最长 44 小时'],source:'https://www.mi.com/global/product/redmi-buds-8/'},
- 'redmi-6':{highlights:['官方资料列出双麦克风通话降噪','官方标称音乐续航：单次最长 10 小时，配合充电盒最长 42 小时'],source:'https://www.mi.com/global/support/faq/details/KA-511166/'},
- 'redmi-8lite':{highlights:['国际版官方资料列出双麦克风 AI 通话降噪；国内版本请核对'],source:'https://www.mi.com/uk/support/faq/details/KA-649332/'},
- 'redmi-8pro':{highlights:['官方资料列出三麦克风通话降噪','官方标称音乐续航：单次最长 8 小时、配合充电盒最长 33 小时'],source:'https://www.mi.com/global/product/redmi-buds-8-pro/'},
- 'huawei-6i':{highlights:['支持通话降噪和主动降噪','官方标称特定测试条件下充电 10 分钟可播放音乐 4 小时'],source:'https://consumer.huawei.com/cn/headphones/freebuds6i/'},
- 'huawei-7':{highlights:['半入耳式，支持主动降噪','官方介绍三麦克风加 VPU 通话降噪，并支持智慧录音；部分功能和设备相关'],source:'https://consumer.huawei.com/cn/headphones/freebuds7/'},
- 'huawei-pro5':{highlights:['支持双向静谧通话','官方标称关闭降噪的单次语音通话续航 5 小时'],source:'https://consumer.huawei.com/cn/headphones/freebuds-pro-5/specs/'},
- 'huawei-se3':{highlights:['支持通话降噪；不支持主动降噪'],source:'https://consumer.huawei.com/cn/headphones/freebuds-se-3/specs/'},
- 'xiaomi-buds6':{highlights:['官方资料列出三麦克风 AI 通话降噪','官方标称音乐续航：单次最长 6 小时，配合充电盒最长 35 小时'],source:'https://www.mi.com/global/product/xiaomi-buds-6/'},
- 'redmi-6play':{highlights:['支持通话降噪；国内价格和其他参数待核对'],source:'https://www.mi.com/global/product/redmi-buds-6-play/'},
- 'redmi-neo':{highlights:['头戴式、支持主动降噪；国内价格待核对'],source:'https://www.mi.com/global/product/redmi-headphones-neo/'}
-};
-for(const product of CATALOG) Object.assign(product, FACTS[product.id] || {});
+
+
 const FITS=['入耳式','半入耳式','头戴式','开放式'];
-const clean=(s,limit=100)=>typeof s==='string'?s.replace(/<(think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'').replace(/<(think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*$/gi,'').trim().slice(0,limit):'';
-function normalize(v){
- if(!v||typeof v!=='object'||Array.isArray(v))return null;
- const budget=typeof v.budget_max==='number' && Number.isFinite(v.budget_max)&&v.budget_max>0&&v.budget_max<=100000?v.budget_max:null;
- return {budget_max:budget,fit:FITS.includes(v.fit)?v.fit:null,anc_required:typeof v.anc_required==='boolean'?v.anc_required:null,scenario:clean(v.scenario),priorities:clean(v.priorities)};
-}
-function select(n){return CATALOG.filter(p=>(n.budget_max===null||(typeof p.price==='number'&&p.price<=n.budget_max))&&(!n.fit||p.fit===n.fit)&&(n.anc_required!==true||p.anc))}
-// 同一份候选清单用于顾客看到的文字和卡片，型号识别优先处理较长名称。
-function mentionedProducts(text){
- const input=(text||'').toLowerCase().replace(/\s+/g,'');
- const matches=[];let rest=input;
- const aliases=[
-  ['huawei-pro5',/^(?:huaweifreebudspro5|freebudspro5)(?![a-z0-9])/],
-  ['huawei-se3',/^(?:huaweifreebudsse3|freebudsse3)(?![a-z0-9])/],
-  ['huawei-6i',/^(?:huaweifreebuds6i|freebuds6i)(?![a-z0-9])/],
-  ['huawei-7',/^(?:huaweifreebuds7|freebuds7)(?![a-z0-9])/],
-  ['xiaomi-buds6',/^(?:xiaomibuds6)(?![a-z0-9])/],
-  ['redmi-8lite',/^(?:redmibuds8(?:lite|青春版))(?![a-z0-9])/],
-  ['redmi-8pro',/^(?:redmibuds8pro)(?![a-z0-9])/],
-  ['redmi-8',/^(?:redmibuds8)(?![a-z0-9])/],
-  ['redmi-6play',/^(?:redmibuds6play)(?![a-z0-9])/],
-  ['redmi-6',/^(?:redmibuds6)(?![a-z0-9])/],
-  ['redmi-neo',/^(?:redmiheadphonesneo)(?![a-z0-9])/]
- ];
- for(let i=0;i<rest.length;i++)for(const [id,re] of aliases){const m=rest.slice(i).match(re);if(m){if(!matches.includes(id))matches.push(id);i+=m[0].length-1;break}}
- return matches;
-}
-function chooseProducts(n,obj,reply,message,shownIds=[]){
- const eligible=select(n), allow=new Set(eligible.map(p=>p.id));
- const mentioned=mentionedProducts(reply);
- const requested=Array.isArray(obj?.recommended_ids)?obj.recommended_ids.filter(x=>typeof x==='string'&&allow.has(x)):[];
- const asked=mentionedProducts(message).filter(x=>allow.has(x));
- const prior=shownIds.filter(x=>allow.has(x));
- const referring=/(这两款|这两种|这两个|这几款|它们|这款|那个|这两只)/.test(message);
- const chosen=referring&&prior.length?prior:mentioned.length?mentioned.filter(x=>allow.has(x)):asked.length?asked:requested;
- const ids=[...new Set(chosen)].slice(0,2);
- if(ids.length)return ids.map(id=>eligible.find(p=>p.id===id));
- // 预算未知时给不同参考价的示例，不声称已经符合预算。
- if(n.budget_max===null){const priced=eligible.filter(p=>typeof p.price==='number');return priced.length>1?[priced[0],priced.at(-1)]:eligible.slice(0,2)}
- return eligible.slice(0,2);
-}
-function nextProducts(n,shownIds){
- const eligible=select(n),previous=new Set(shownIds),other=eligible.filter(p=>!previous.has(p.id));
- return other.slice(0,2);
-}
-// 检查完整输出；不截断句子或将模型的推理字段展示给顾客。
-function customerReply(text,previous){
- if(typeof text!=='string')return '';
- if(/<(?:think|thinking|analysis|reasoning)\b/i.test(text)){
-  if(/<(?:think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*?<\/(?:think|thinking|analysis|reasoning)\s*>/i.test(text)) text=text.replace(/<(think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'');
-  else return '';
- }
- text=text.trim();
- if(!text||text.length>180||text===previous||/(思考过程|推理过程|让我(?:先)?(?:想|分析)|我需要(?:先|分析|考虑)|首先(?:我|需要)|(?:筛选|匹配|分析)逻辑|根据系统(?:提示|指令)|根据提示词|用户(?:的需求|想要|要求)|\b(?:chain of thought|reasoning|analysis)\s*[:：])/i.test(text))return '';
- return text;
-}
-function fallback(n,products,message){
- const q=message.toLowerCase().replace(/\s+/g,'');
- const named=products.find(p=>q.includes(p.name.toLowerCase().replace(/\s+/g,'')) || (p.id==='huawei-7'&&/freebuds7(?![a-z0-9])/i.test(q)));
- if(named){
-  const price=named.price==null?'价格待核实':`历史参考价 ¥${named.price}`;
-  const features=(named.highlights||[]).slice(0,2).join('；')||named.detail;
-  return `${named.name}：${price}。${features}。价格请以购买页面为准。`;
- }
- if(products.length)return n.budget_max?'右侧是目前可参考的选择，你想先了解哪一款？':'预算还没定也没关系，右侧先展示几款供你参考。';
- if(n.budget_max)return '目前没有找到符合已知条件的商品。你愿意调整一下预算或佩戴方式吗？';
- return '了解了。你的预算大概是多少？佩戴方式不确定也没关系。';
-}
-export default async req=>{
+const clean=(v,n=120)=>typeof v==='string'?v.trim().slice(0,n):'';
+function normalize(v){if(!v||typeof v!=='object'||Array.isArray(v))return null;return {budget_max:typeof v.budget_max==='number'&&v.budget_max>0&&v.budget_max<=100000?v.budget_max:null,fit:FITS.includes(v.fit)?v.fit:null,anc_required:typeof v.anc_required==='boolean'?v.anc_required:null,scenario:clean(v.scenario,80),priorities:clean(v.priorities,80)};}
+function mentioned(text){const t=(text||'').toLowerCase().replace(/\s+/g,'');const found=[];let rem=t;for(const p of [...CATALOG].sort((a,b)=>b.name.length-a.name.length)){const s=p.name.toLowerCase().replace(/\s+/g,'');if(rem.includes(s)){found.push(p.id);rem=rem.replaceAll(s,'')}}return found;}
+const ranks={'无':0,'轻度':1,'中等':2,'较强':3,'强':4,'一般':1,'基础':1,'较好':2,'优秀':3};
+function subject(text){if(/充电|充满|快充/.test(text))return 'charge_minutes';if(/续航|电量|用多久/.test(text))return 'battery_hours';if(/降噪|隔音|噪音|安静/.test(text))return 'anc';if(/通话|开会|会议|收音|听清/.test(text))return 'call';if(/运动|跑步|健身|稳固|掉/.test(text))return 'sport';if(/音质|听歌|音乐/.test(text))return 'music';return null;}
+function score(p,s){const k=subject(s.priorities+' '+s.scenario);let x=k==='charge_minutes'?(120-p[k])/60:k==='battery_hours'?p[k]/10:k?(ranks[p[k]]||0):0;if(/通勤|地铁/.test(s.scenario)&&p.anc!=='无')x+=.25;if(/户外|跑步|运动/.test(s.scenario)&&p.fit==='开放式')x+=.25;return x;}
+function eligible(s){return CATALOG.filter(p=>(!s.budget_max||p.price<=s.budget_max)&&(!s.fit||p.fit===s.fit)&&(s.anc_required!==true||p.anc!=='无')).sort((a,b)=>score(b,s)-score(a,s)||a.price-b.price);}
+function productOutput(p){return {...p,image:`/products/${p.id}.jpg`};}
+function formatTime(m){return m%60===0?`${m/60}小时`:`${m}分钟`;}
+function feature(p,k){if(k==='anc')return `降噪${p.anc}`;if(k==='call')return `通话${p.call}`;if(k==='sport')return `运动稳固性${p.sport}`;if(k==='music')return `音乐${p.music}`;if(k==='charge_minutes')return `耳机充满约${formatTime(p.charge_minutes)}`;if(k==='battery_hours')return `音乐续航约${p.battery_hours}小时`;return p.feature;}
+function names(list){return list.map(p=>`${p.name}（¥${p.price}，${feature(p,null)}）`).join('；');}
+function fallback(s,products,msg){if(!products.length)return '目前没有符合这些条件的耳机。你愿意调整预算或佩戴方式吗？';const key=subject(msg+' '+s.priorities);if(products.length===2&&/(更好|更强|更推荐|哪个|哪款|对比|比较|区别|不同)/.test(msg)&&key){const [a,b]=products;let av=a[key],bv=b[key];let da=key==='charge_minutes'?-av:key==='battery_hours'?av:ranks[av],db=key==='charge_minutes'?-bv:key==='battery_hours'?bv:ranks[bv];if(da!==db){const best=da>db?a:b,other=da>db?b:a;return `更推荐${best.name}（¥${best.price}）：${feature(best,key)}；${other.name}是${feature(other,key)}。你也可以看看右侧其他参数。`;}return `${a.name}和${b.name}的${feature(a,key)}相同；前者¥${a.price}，后者¥${b.price}，可以再比较佩戴方式和其他功能。`;}return `可以先看看${names(products)}。你更在意哪一点？`;}
+function safeReply(raw,products){if(typeof raw!=='string')return '';let t=raw;if(/<(?:think|thinking|analysis|reasoning)\b/i.test(t)){if(!/<\/(?:think|thinking|analysis|reasoning)\s*>/i.test(t))return '';t=t.replace(/<(think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'')};t=t.trim();if(!t||t.length>180||/(思考过程|推理过程|我需要先分析|根据系统提示|用户的需求|历史参考价|官方资料|真实售价|实测)/.test(t))return '';const valid=new Set(products.map(p=>p.id));if(mentioned(t).some(id=>!valid.has(id)))return '';const prices=[...t.matchAll(/(?:[¥￥]\s*(\d+)|(\d+)\s*元)/g)].map(m=>Number(m[1]||m[2]));if(prices.some(price=>!products.some(p=>p.price===price)))return '';return t;}
+const SYSTEM=`你是亲切简洁的耳机导购。识别顾客的口语化需求，回答问题后再追问。只允许使用提供的产品资料。商品和参数是虚构设定，只是测试用途，不要声称是真实、官方、实测或实际购买链接，不要主动解释内部流程。不要输出思考过程。不要捏造商品性能；舒适因人而异。保留用户更新或取消的条件，不强迫选择预算和佩戴方式。`;
+async function ai(messages){const r=await fetch(process.env.AI_BASE_URL.replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+process.env.AI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model:process.env.AI_MODEL,messages,response_format:{type:'json_object'},temperature:0.2}),signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('upstream');const d=await r.json();return JSON.parse((d?.choices?.[0]?.message?.content||'').replace(/^```(?:json)?\s*|\s*```$/g,''));}
+export default async function handler(req){
  const out=(v,s=200)=>new Response(JSON.stringify(v),{status:s,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
- if(req.method!=='POST')return out({error:'仅支持 POST'},405);
- if(!process.env.AI_API_KEY||!process.env.AI_BASE_URL||!process.env.AI_MODEL)return out({error:'AI 服务尚未配置。'},503);
- let b;try{b=await req.json()}catch{return out({error:'输入格式不正确'},400)}
+ if(req.method!=='POST')return out({error:'仅支持 POST'},405);let b;try{b=await req.json()}catch{return out({error:'输入格式不正确'},400)}
  if(!b||!Array.isArray(b.messages)||!b.messages.length||b.messages.length>12||b.messages.some(m=>!m||!['user','assistant'].includes(m.role)||typeof m.content!=='string'||!m.content.trim()||m.content.length>2500)||b.messages.at(-1).role!=='user')return out({error:'输入格式不正确'},400);
- const shownIds=Array.isArray(b.shown_ids)?[...new Set(b.shown_ids.filter(x=>typeof x==='string'&&CATALOG.some(p=>p.id===x)))].slice(0,2):[];
- const prior=normalize(b.state)||{budget_max:null,fit:null,anc_required:null,scenario:'',priorities:''};
- if(b.action==='more'){
-  const products=nextProducts(prior,shownIds);
-  const reply=products.length?'换了一批，右侧是另外的选择。价格为历史参考价，请以购买页面为准。':'目前没有更多符合已知条件的商品。可以调整预算或佩戴要求再看看。';
-  return out({reply,state:prior,needs:{budget:prior.budget_max?`${prior.budget_max} 元以内`:'',scenario:prior.scenario,fit:prior.fit||'',priorities:prior.priorities||(prior.anc_required?'降噪':'')},products:products.map(p=>({...p,priceNote:'历史页面参考价，实际价格请核对',reason:''}))});
- }
- const prompt=`从用户对话提取已确认的耳机需求，返回 JSON 对象。字段 budget_max 为数字人民币上限或 null，fit 只能是入耳式、半入耳式、头戴式、开放式或 null，anc_required 为布尔值或 null，scenario 和 priorities 为简短字符串。旧状态：${JSON.stringify(prior)}。依据最新用户发言更新，明确改预算时覆盖旧预算；用户未说明的保持旧状态。只在明确表达主动降噪或需要降噪时设置 anc_required=true；通勤不自动等于降噪；不推测型号或价格，不输出推理。预算不确定则 budget_max=null。同时返回 recommended_ids 数组，其中是这次推荐的 0 至 2 款商品 id；所有明确推荐或用于比较的商品都要包含在数组中，且仅能选满足本轮预算、佩戴和主动降噪要求且价格已知的商品。预算未定时仍可推荐 1 到 2 款不同价格的商品作为参考，明确价格是历史参考价；不得声称符合未知预算。不要将佩戴舒适推测成用户确定的佩戴类型。选商品时不能只看商品库顺序。用户说这两款、它们时指当前展示的商品；比较时先用简短语言解释当前商品的可核查差异。当前展示的商品 id：${JSON.stringify(shownIds)}。右侧卡片仅显示这次选择的商品。同时返回 reply 字符串，给顾客看的最终回答，通常 50 到 100 个中文字符，最多 150 字，只回答最新问题，最多介绍两款商品，每款只提价格和一到两个与需求相关的特点；不要逐个罗列所有商品。一次最多追问一个必要问题。像店员一样自然简洁，不要复述需求清单、阐述筛选步骤、内部规则、思考过程或反复提醒。价格必须写“历史参考价”，并简短提醒以购买页面为准；商品资料不够就简短说明。直接自然回应用户最新发言：先回答用户的问题或接住新增需求，不要重复刚问过的问题；用户不清楚佩戴类型或要求先推荐时，接受未知并继续，不要强迫选择。系统当前仅按预算、明确佩戴方式和主动降噪条件过滤商品，没有按通话质量排序或筛选，因此禁止声称已经按通话清晰度或其他未验证属性筛选排序。以下商品资料仅用于解释与比较，商品型号和属性只可使用这些资料，绝不编造。针对用户刚才的问题回答：问具体型号时介绍有依据的特点与对应的使用价值；问商品区别时比较商品，不要默认解释佩戴方式；如果问为什么贵，只能比较已知功能与历史参考价，不要声称知道定价原因；不能根据麦克风数量、宣传或价格断言通话效果、舒适度优劣。若资料不足明确说明。价格是历史参考价而非实时价，未知价格不能视为符合预算。音乐续航不是通话续航，实际表现依设备与环境不同；回答中不要泄露思考过程。商品资料：${JSON.stringify(CATALOG.map(({id,name,fit,anc,price,priceKind,highlights,source})=>({id,name,fit,anc,price,priceKind,highlights,source})))}。简短回答，必须输出 JSON。`;
+ const previous=normalize(b.state)||{budget_max:null,fit:null,anc_required:null,scenario:'',priorities:''};const text=b.messages.at(-1).content;const validId=x=>typeof x==='string'&&CATALOG.some(p=>p.id===x);const shown=Array.isArray(b.shown_ids)?b.shown_ids.filter(validId).slice(0,2):[];const seen=Array.isArray(b.seen_ids)?b.seen_ids.filter(validId).slice(0,20):shown;
+ if(b.action==='more'){const options=eligible(previous).filter(p=>!seen.includes(p.id));const products=options.slice(0,2);return out({state:previous,needs:needs(previous),products:products.map(productOutput),reply:products.length?`可以再看看${names(products)}。`:'目前没有更多符合条件的耳机，可以调整要求后再看看。'});}
+ if(!process.env.AI_API_KEY||!process.env.AI_BASE_URL||!process.env.AI_MODEL)return out({error:'AI 服务尚未配置'},503);
  try{
-  let n=null, suggestedReply='', lastState=null, chosenObject=null;
-  const previous=b.messages.slice(0,-1).reverse().find(m=>m.role==='assistant')?.content;
-  for(let i=0;i<2&&!suggestedReply;i++){
-   const response=await fetch(process.env.AI_BASE_URL.replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+process.env.AI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model:process.env.AI_MODEL,messages:[{role:'system',content:prompt+(i?' 上次回复过长或不适合展示，请重新生成不超过150字的顾客最终回复，不要输出分析。':'')},...b.messages],response_format:{type:'json_object'},temperature:0.1}),signal:AbortSignal.timeout(20000)});
-   if(!response.ok)return out({error:'AI 服务暂不可用，请稍后重试。'},502);
-   const data=await response.json();let obj;try{obj=JSON.parse((data?.choices?.[0]?.message?.content||'').replace(/^```(?:json)?\s*|\s*```$/g,''))}catch{}const parsed=normalize(obj);if(parsed){lastState=parsed;const reply=customerReply(obj?.reply,previous);if(reply){n=parsed;suggestedReply=reply;chosenObject=obj}}
-  }
-  if(!n)n=lastState;
-  if(!n)return out({error:'暂时无法整理需求，请重试。'},502);
-  const products=chooseProducts(n,chosenObject,suggestedReply,b.messages.at(-1).content,shownIds);
-  const shown=new Set(products.map(p=>p.id));
-  const mentioned=mentionedProducts(suggestedReply);
-  const aligned=mentioned.every(id=>shown.has(id));
-  const finalReply=aligned?suggestedReply:'';
-  return out({reply:finalReply||fallback(n,products,b.messages.at(-1).content),needs:{budget:n.budget_max?`${n.budget_max} 元以内`:'',scenario:n.scenario,fit:n.fit||'',priorities:n.priorities||(n.anc_required?'降噪':'')},state:n,products:products.map(p=>({...p,priceNote:'历史页面参考价，实际价格请核对',reason:[n.fit===p.fit?`符合${p.fit}偏好`:null,n.anc_required&&p.anc?'支持主动降噪':null].filter(Boolean).join('；')}))});
- }catch{return out({error:'网络或服务异常，请稍后重试。'},502)}
-};
+  const obj=await ai([{role:'system',content:SYSTEM+`请从对话提取需求为 JSON，字段 budget_max 数字人民币或 null，fit 只能入耳式、半入耳式、头戴式、开放式或 null，anc_required 为布尔或 null，scenario 和 priorities 是短文本。上次状态 ${JSON.stringify(previous)}。用户未修改的保留旧状态；预算改动需更新；主动降噪只在明确需要时为 true。不要把通勤等同于降噪，不要推测未知佩戴类型。`},...b.messages]);const s=normalize(obj);if(!s)throw Error('state');const allowed=eligible(s),byId=new Map(allowed.map(x=>[x.id,x]));const referenced=mentioned(text).filter(x=>byId.has(x));const isRefer=/(这两款|这两种|这两个|这几款|它们|这款|那个|这两只|哪款|哪个|哪一个|更推荐|区别|比较|对比|多久|充满)/.test(text);let ids=referenced.length?referenced:isRefer&&shown.length?shown.filter(x=>byId.has(x)):[];let products=ids.length?ids.slice(0,2).map(x=>byId.get(x)):allowed.slice(0,2);
+  let reply='';if(products.length){try{const response=await ai([{role:'system',content:SYSTEM+`回复 JSON 格式 {"reply":"..."}，通常不超过100个汉字，不要超过150个汉字，每次最多介绍两款，侧重回答最新问题而不是重复提问。你只能介绍当前这几款，不要提其他产品。当前产品资料：${JSON.stringify(products)}。音乐续航与通话续航不同；充电盒和耳机充满时间分别说明。等级仅表示当前虚构产品库内比较。`},...b.messages]);reply=safeReply(response.reply,products)}catch{}}
+  const isCompare=products.length>1&&/(哪款|哪一个|哪个|更好|更强|更推荐|对比|比较|区别|不同)/.test(text)&&(subject(text)||(/更推荐|更好|更强|哪个|哪款/.test(text)&&subject(s.priorities))); 
+  if(isCompare)reply=fallback(s,products,text);if(!reply)reply=fallback(s,products,text);
+  return out({reply,state:s,needs:needs(s),products:products.map(productOutput)});
+ }catch{return out({error:'服务暂时不可用，请稍后重试。'},502)}
+}
+function needs(s){return {budget:s.budget_max?`${s.budget_max}元以内`:'',scenario:s.scenario,fit:s.fit||'',priorities:s.priorities||(s.anc_required?'降噪':'')}}
 export const config={path:'/.netlify/functions/chat',rateLimit:{windowLimit:20,windowSize:60,aggregateBy:['ip']}};
