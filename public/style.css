@@ -5,3 +5,5 @@
 
 /* 保持推荐列表独立滚动，键盘和触屏也可操作。 */
 #products{max-height:600px;overflow-y:auto;overscroll-behavior:contain;padding-right:8px;scrollbar-width:thin;scrollbar-color:#a7bba9 transparent}.product-features{color:#405b4a}.product-image{font-size:16px}@media(max-width:800px){#products{max-height:520px}}
+
+.more{margin:0 0 8px;padding:7px 14px;font-size:12px}.more[hidden]{display:none}.product-features{line-height:1.6}
