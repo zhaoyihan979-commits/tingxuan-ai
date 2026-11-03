@@ -394,7 +394,31 @@ function productOutput(p){return {...p,image:`/products/${p.id}.jpg`};}
 function formatTime(m){return m%60===0?`${m/60}小时`:`${m}分钟`;}
 function feature(p,k){if(k==='anc')return `降噪${p.anc}`;if(k==='call')return `通话${p.call}`;if(k==='sport')return `运动稳固性${p.sport}`;if(k==='music')return `音乐${p.music}`;if(k==='charge_minutes')return `耳机充满约${formatTime(p.charge_minutes)}`;if(k==='battery_hours')return `音乐续航约${p.battery_hours}小时`;return p.feature;}
 function names(list){return list.map(p=>`${p.name}（¥${p.price}，${feature(p,null)}）`).join('；');}
-function fallback(s,products,msg){if(!products.length)return '目前没有符合这些条件的耳机。你愿意调整预算或佩戴方式吗？';const key=subject(msg+' '+s.priorities);if(products.length===2&&/(更好|更强|更推荐|哪个|哪款|对比|比较|区别|不同)/.test(msg)&&key){const [a,b]=products;let av=a[key],bv=b[key];let da=key==='charge_minutes'?-av:key==='battery_hours'?av:ranks[av],db=key==='charge_minutes'?-bv:key==='battery_hours'?bv:ranks[bv];if(da!==db){const best=da>db?a:b,other=da>db?b:a;return `更推荐${best.name}（¥${best.price}）：${feature(best,key)}；${other.name}是${feature(other,key)}。你也可以看看右侧其他参数。`;}return `${a.name}和${b.name}的${feature(a,key)}相同；前者¥${a.price}，后者¥${b.price}，可以再比较佩戴方式和其他功能。`;}return `可以先看看${names(products)}。你更在意哪一点？`;}
+const compareQuestion=/(哪(?:一)?(?:款|个)|更(?:加)?推荐|推荐哪|如何选择|怎么选|更好|更强|对比|比较|区别|不同)/;
+const fitQuestion=/(佩戴方式|佩戴类型|戴法|怎么戴|如何佩戴)/;
+function fallback(s,products,msg){
+ if(!products.length)return '目前没有符合这些条件的耳机。你愿意调整预算或佩戴方式吗？';
+ if(products.length===2&&fitQuestion.test(msg)){
+  const [a,b]=products;
+  if(a.fit===b.fit)return `${a.name}和${b.name}都是${a.fit}，佩戴类型相同。舒适度因人而异，建议试戴。`;
+  return `${a.name}是${a.fit}，${b.name}是${b.fit}。佩戴感受因人而异，建议试戴。`;
+ }
+ const genericChoice=/(更(?:加)?推荐|推荐哪|哪(?:一)?(?:款|个)|如何选择|怎么选)/.test(msg);
+ const key=subject(msg)||(genericChoice?subject(s.priorities):null);
+ if(products.length===2&&compareQuestion.test(msg)){
+  const [a,b]=products;
+  if(key){
+   const av=a[key],bv=b[key];const da=key==='charge_minutes'?-av:key==='battery_hours'?av:ranks[av],db=key==='charge_minutes'?-bv:key==='battery_hours'?bv:ranks[bv];
+   if(da!==db&&Number.isFinite(da)&&Number.isFinite(db)){
+    const best=da>db?a:b,other=da>db?b:a;
+    return `如果更看重${key==='battery_hours'?'续航':key==='charge_minutes'?'充电速度':key==='sport'?'运动稳固':key==='call'?'通话':key==='anc'?'降噪':'音乐'}，可选${best.name}（¥${best.price}）：${feature(best,key)}；${other.name}（¥${other.price}）${feature(other,key)}。`;
+   }
+   if(da===db&&Number.isFinite(da))return `${a.name}和${b.name}的${key==='sport'?'运动稳固性':key==='call'?'通话等级':key==='anc'?'降噪等级':key==='music'?'音乐等级':key==='battery_hours'?'续航':'充电时长'}相同，价格分别是¥${a.price}和¥${b.price}；可以再按其他需求选择。`;
+  }
+  return `${a.name}（¥${a.price}）：${a.feature}；${b.name}（¥${b.price}）：${b.feature}。你可以按更看重的功能选择。`;
+ }
+ return `可以先看看${names(products)}。你更在意哪一点？`;
+}
 function safeReply(raw,products){if(typeof raw!=='string')return '';let t=raw;if(/<(?:think|thinking|analysis|reasoning)\b/i.test(t)){if(!/<\/(?:think|thinking|analysis|reasoning)\s*>/i.test(t))return '';t=t.replace(/<(think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'')};t=t.trim();if(!t||t.length>180||/(思考过程|推理过程|我需要先分析|根据系统提示|用户的需求|历史参考价|官方资料|真实售价|实测)/.test(t))return '';const valid=new Set(products.map(p=>p.id));if(mentioned(t).some(id=>!valid.has(id)))return '';const prices=[...t.matchAll(/(?:[¥￥]\s*(\d+)|(\d+)\s*元)/g)].map(m=>Number(m[1]||m[2]));if(prices.some(price=>!products.some(p=>p.price===price)))return '';return t;}
 const SYSTEM=`你是亲切简洁的耳机导购。识别顾客的口语化需求，回答问题后再追问。只允许使用提供的产品资料。商品和参数是虚构设定，只是测试用途，不要声称是真实、官方、实测或实际购买链接，不要主动解释内部流程。不要输出思考过程。不要捏造商品性能；舒适因人而异。保留用户更新或取消的条件，不强迫选择预算和佩戴方式。`;
 async function ai(messages){const r=await fetch(process.env.AI_BASE_URL.replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+process.env.AI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model:process.env.AI_MODEL,messages,response_format:{type:'json_object'},temperature:0.2}),signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('upstream');const d=await r.json();return JSON.parse((d?.choices?.[0]?.message?.content||'').replace(/^```(?:json)?\s*|\s*```$/g,''));}
@@ -406,10 +430,12 @@ export default async function handler(req){
  if(b.action==='more'){const options=eligible(previous).filter(p=>!seen.includes(p.id));const products=options.slice(0,2);return out({state:previous,needs:needs(previous),products:products.map(productOutput),reply:products.length?`可以再看看${names(products)}。`:'目前没有更多符合条件的耳机，可以调整要求后再看看。'});}
  if(!process.env.AI_API_KEY||!process.env.AI_BASE_URL||!process.env.AI_MODEL)return out({error:'AI 服务尚未配置'},503);
  try{
-  const obj=await ai([{role:'system',content:SYSTEM+`请从对话提取需求为 JSON，字段 budget_max 数字人民币或 null，fit 只能入耳式、半入耳式、头戴式、开放式或 null，anc_required 为布尔或 null，scenario 和 priorities 是短文本。上次状态 ${JSON.stringify(previous)}。用户未修改的保留旧状态；预算改动需更新；主动降噪只在明确需要时为 true。不要把通勤等同于降噪，不要推测未知佩戴类型。`},...b.messages]);const s=normalize(obj);if(!s)throw Error('state');const allowed=eligible(s),byId=new Map(allowed.map(x=>[x.id,x]));const referenced=mentioned(text).filter(x=>byId.has(x));const isRefer=/(这两款|这两种|这两个|这几款|它们|这款|那个|这两只|哪款|哪个|哪一个|更推荐|区别|比较|对比|多久|充满)/.test(text);let ids=referenced.length?referenced:isRefer&&shown.length?shown.filter(x=>byId.has(x)):[];let products=ids.length?ids.slice(0,2).map(x=>byId.get(x)):allowed.slice(0,2);
-  let reply='';if(products.length){try{const response=await ai([{role:'system',content:SYSTEM+`回复 JSON 格式 {"reply":"..."}，通常不超过100个汉字，不要超过150个汉字，每次最多介绍两款，侧重回答最新问题而不是重复提问。你只能介绍当前这几款，不要提其他产品。当前产品资料：${JSON.stringify(products)}。音乐续航与通话续航不同；充电盒和耳机充满时间分别说明。等级仅表示当前虚构产品库内比较。`},...b.messages]);reply=safeReply(response.reply,products)}catch{}}
-  const isCompare=products.length>1&&/(哪款|哪一个|哪个|更好|更强|更推荐|对比|比较|区别|不同)/.test(text)&&(subject(text)||(/更推荐|更好|更强|哪个|哪款/.test(text)&&subject(s.priorities))); 
-  if(isCompare)reply=fallback(s,products,text);if(!reply)reply=fallback(s,products,text);
+  const obj=await ai([{role:'system',content:SYSTEM+`请从对话提取需求为 JSON，字段 budget_max 数字人民币或 null，fit 只能入耳式、半入耳式、头戴式、开放式或 null，anc_required 为布尔或 null，scenario 和 priorities 是短文本。上次状态 ${JSON.stringify(previous)}。用户未修改的保留旧状态；预算改动需更新；主动降噪只在明确需要时为 true。不要把通勤等同于降噪，不要推测未知佩戴类型。用户询问佩戴方式或比较已有商品，并不表示选择了某种佩戴方式。`},...b.messages]);const s=normalize(obj);if(!s)throw Error('state');const allowed=eligible(s),byId=new Map(allowed.map(x=>[x.id,x]));const referenced=mentioned(text).filter(x=>byId.has(x));const isRefer=/(这两款|这两种|这两个|这几款|它们|这款|那个|这两只|哪款|哪个|哪一个|更推荐|更加推荐|如何选择|怎么选|区别|比较|对比|多久|充满)/.test(text);let ids=referenced.length?referenced:isRefer&&shown.length?shown.filter(x=>byId.has(x)):[];let products=ids.length?ids.slice(0,2).map(x=>byId.get(x)):allowed.slice(0,2);
+  let reply='';if(products.length){try{const response=await ai([{role:'system',content:SYSTEM+`回复 JSON 格式 {"reply":"..."}，通常不超过100个汉字，不要超过150个汉字，每次最多介绍两款，优先直接回答最新问题，不能用旧的续航等偏好替代本轮问题；两款佩戴类型相同应明确说明。顾客希望推荐时，结合已知需求和价格差异，给出有依据的选择建议，避免反复追问。你只能介绍当前这几款，不要提其他产品。当前产品资料：${JSON.stringify(products)}。音乐续航与通话续航不同；充电盒和耳机充满时间分别说明。等级仅表示当前虚构产品库内比较。`},...b.messages]);reply=safeReply(response.reply,products)}catch{}}
+  // Explicit fit questions always take priority over earlier preferences.
+  const directFit=products.length===2&&fitQuestion.test(text);
+  const explicitCompare=products.length===2&&compareQuestion.test(text)&&(subject(text)||/(更(?:加)?推荐|推荐哪|哪(?:一)?(?:款|个)|如何选择|怎么选)/.test(text));
+  if(directFit||explicitCompare||!reply)reply=fallback(s,products,text);
   return out({reply,state:s,needs:needs(s),products:products.map(productOutput)});
  }catch{return out({error:'服务暂时不可用，请稍后重试。'},502)}
 }
